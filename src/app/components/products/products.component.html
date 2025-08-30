@@ -1,0 +1,35 @@
+<div class="container mt-4">
+
+  <h3>Upload Product</h3>
+  <form [formGroup]="uploadForm" (ngSubmit)="uploadProduct()">
+    <input class="form-control mb-2" type="text" placeholder="Name" formControlName="name" required>
+    <input class="form-control mb-2" type="text" placeholder="Description" formControlName="description">
+    <input class="form-control mb-2" type="number" placeholder="Price" formControlName="price" required>
+    <input class="form-control mb-2" type="file" (change)="onFileChange($event)">
+    <button class="btn btn-primary">Upload</button>
+  </form>
+
+  <hr>
+
+  <h3>Products</h3>
+  <div class="mb-3">
+    <label>Select Customer:</label>
+    <select class="form-select" [(ngModel)]="selectedCustomerId">
+      <option *ngFor="let c of customers" [value]="c.id">{{c.name}}</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let p of products">
+      <div class="card">
+        <img *ngIf="p.imageUrl" class="card-img-top" [src]="'http://localhost:8080/uploads/' + p.imageUrl" alt="Product image">
+        <div class="card-body">
+          <h5 class="card-title">{{p.name}}</h5>
+          <p class="card-text">{{p.description}}</p>
+          <p><strong>Price:</strong> ${{p.price}}</p>
+          <button class="btn btn-success" (click)="addToCart(p)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

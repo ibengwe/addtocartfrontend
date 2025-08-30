@@ -1,0 +1,8 @@
+<div class="container mt-4">
+  <h3>Create Customer</h3>
+  <form [formGroup]="customerForm" (ngSubmit)="createCustomer()">
+    <input class="form-control mb-2" placeholder="Name" formControlName="name" required>
+    <input class="form-control mb-2" placeholder="Email" formControlName="email" required type="email">
+    <button class="btn btn-primary">Create</button>
+  </form>
+</div>
